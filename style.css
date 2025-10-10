@@ -31,7 +31,7 @@ header {
     width: 100%;
     position: sticky;
     top: 0;
-    z-index: 10;
+    z-index: 100;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -212,8 +212,7 @@ header {
     border-radius: 50%;
     width: 50px;
     display: block;
-    margin: 0 auto;
-    margin-bottom: 25px;
+    margin: 0 auto 25px;
     padding-bottom: 20px;
 }
 
@@ -306,21 +305,63 @@ header {
 /* =========================
    Hamburger Menu & Mobile
 ========================= */
-
-/* Hide checkbox */
 #menu-toggle {
     display: none;
 }
 
-/* Hamburger icon hidden on desktop */
 .menu-icon {
-    display: none;
-    font-size: 32px;
-    color: var(--text-color);
+    display: none; /* hidden on desktop */
+    width: 32px;
+    height: 24px;
     cursor: pointer;
+    position: relative;
+    z-index: 20;
 }
 
-/* Mobile layout */
+.menu-icon i {
+    display: block;
+    width: 28px;
+    height: 3px;
+    background-color: var(--text-color);
+    position: relative;
+    transition: 0.4s;
+}
+
+.menu-icon i::before,
+.menu-icon i::after {
+    content: '';
+    position: absolute;
+    width: 28px;
+    height: 3px;
+    background-color: var(--text-color);
+    transition: 0.4s;
+    border-radius: 2px;
+}
+
+.menu-icon i::before {
+    top: -8px;
+}
+
+.menu-icon i::after {
+    top: 8px;
+}
+
+/* Transform to X when checked */
+#menu-toggle:checked + .menu-icon i {
+    background-color: transparent;
+}
+
+#menu-toggle:checked + .menu-icon i::before {
+    top: 0;
+    transform: rotate(45deg);
+}
+
+#menu-toggle:checked + .menu-icon i::after {
+    top: 0;
+    transform: rotate(-45deg);
+}
+
+/* Mobile Styles */
 @media (max-width: 900px) {
     header {
         padding: 12px 4%;
@@ -330,12 +371,10 @@ header {
         padding: 0 4%;
     }
 
-    /* Show hamburger */
     .menu-icon {
-        display: block;
+        display: block; /* show hamburger */
     }
 
-    /* Navbar hidden by default */
     .navbar {
         display: flex;
         flex-direction: column;
@@ -347,15 +386,14 @@ header {
         align-items: center;
         row-gap: 1.5rem;
         padding: 20px 0;
-        transition: all 0.3s ease;
+        transition: 0.3s ease;
+        z-index: 10;
     }
 
-    /* Navbar visible when checked */
     #menu-toggle:checked ~ .navbar {
         left: 0;
     }
 
-    /* Animate menu items */
     .navbar li {
         opacity: 0;
         transform: translateY(-10px);
@@ -367,11 +405,9 @@ header {
         transform: translateY(0);
     }
 
-    /* Responsive shop categories */
     .category-header {
         width: 50%;
         font-size: 1rem;
-        margin-bottom: 20px;
     }
 
     .contact-site {
@@ -388,6 +424,7 @@ header {
     }
 }
 
+/* Extra Mobile Tweaks */
 @media (max-width: 470px) {
     .category-header {
         width: 100%;
@@ -415,5 +452,21 @@ header {
 
     .home-text span {
         font-size: 1.7rem;
+    }
+}
+
+/* Desktop Navbar Always Visible */
+@media (min-width: 901px) {
+    .navbar {
+        display: flex !important;
+        flex-direction: row;
+        position: static;
+        width: auto;
+        background: none;
+        row-gap: 0;
+    }
+
+    .menu-icon {
+        display: none;
     }
 }
